@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MATO MEDIA TZ - Premium ICT Solutions</title>
+    <meta name="description" content="MATO MEDIA TZ - Leading ICT Solutions & Digital Strategy Provider in Tanzania. Professional web development, cybersecurity, digital marketing, and music distribution services.">
+    <meta name="keywords" content="ICT Tanzania, web development, cybersecurity, digital marketing, music distribution, blue tick verification">
+    <title>MATO MEDIA TZ - Professional ICT Solutions & Digital Strategy</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
+        /* CSS Custom Properties (Variables) */
         :root {
-            --color-primary: #00bcd4;
-            --color-secondary: #ff0077;
-            --color-accent: #ffc107;
-            --color-dark: #0a0a0a;
-            --color-light-bg: #1e1e1e;
+            --color-primary: #00bcd4; /* Aqua/Cyan */
+            --color-secondary: #ff0077; /* Neon Pink */
+            --color-accent: #ffc107; /* Amber */
+            --color-dark: #0a0a0a; /* Ultra Dark Background */
+            --color-light-bg: #1e1e1e; /* Card Background */
             --color-text: #ffffff;
             --color-text-light: rgba(255, 255, 255, 0.7);
             --max-width: 1200px;
-            --border-radius: 12px;
-            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
         }
 
         * {
@@ -32,503 +35,1331 @@
         }
         
         body {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            background: var(--color-dark);
             color: var(--color-text);
             min-height: 100vh;
             overflow-x: hidden;
             line-height: 1.6;
         }
 
-        /* 3D Background Effects */
-        .particles-container {
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ANIMATED BACKGROUND --- */
+        .animated-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -2;
+            z-index: -1;
             overflow: hidden;
         }
 
-        .particle {
+        .bg-circle {
             position: absolute;
             border-radius: 50%;
             background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
             opacity: 0.1;
-            animation: float3d 20s infinite ease-in-out;
+            animation: float 15s infinite ease-in-out;
         }
 
-        @keyframes float3d {
+        .bg-circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .bg-circle:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            top: 30%;
+            left: 60%;
+            animation-delay: 6s;
+        }
+
+        .bg-circle:nth-child(4) {
+            width: 250px;
+            height: 250px;
+            top: 70%;
+            left: 10%;
+            animation-delay: 9s;
+        }
+
+        .bg-circle:nth-child(5) {
+            width: 350px;
+            height: 350px;
+            top: 20%;
+            left: 30%;
+            animation-delay: 12s;
+        }
+
+        @keyframes float {
             0%, 100% {
-                transform: translate3d(0, 0, 0) rotate(0deg);
+                transform: translateY(0) translateX(0);
             }
             25% {
-                transform: translate3d(50px, -30px, 20px) rotate(90deg);
+                transform: translateY(-20px) translateX(10px);
             }
             50% {
-                transform: translate3d(-40px, 20px, -15px) rotate(180deg);
+                transform: translateY(10px) translateX(-15px);
             }
             75% {
-                transform: translate3d(30px, 40px, 10px) rotate(270deg);
+                transform: translateY(-15px) translateX(-5px);
             }
         }
 
-        .glow-effect {
-            position: fixed;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
-            filter: blur(100px);
-            opacity: 0.1;
-            animation: glowMove 15s infinite alternate;
-            z-index: -1;
+        /* --- NAVIGATION BAR --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 188, 212, 0.2);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
 
-        @keyframes glowMove {
-            0% {
-                transform: translate(-50%, -50%) scale(1);
-                top: 20%;
-                left: 10%;
-            }
-            100% {
-                transform: translate(-50%, -50%) scale(1.2);
-                top: 80%;
-                left: 90%;
-            }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        /* Welcome Section - Premium Design */
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            opacity: 0.8;
+            padding: 5px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--color-secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- WELCOME SECTION --- */
         .welcome-section {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            overflow: hidden;
+            text-align: center;
+            padding: 20px;
         }
 
         .welcome-content {
-            text-align: center;
-            max-width: 900px;
-            padding: 40px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .logo-container {
-            margin-bottom: 40px;
-            animation: logoFloat 6s ease-in-out infinite;
-        }
-
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
-        }
-
-        .logo {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 20px;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: white;
-            box-shadow: 0 20px 40px rgba(0, 188, 212, 0.3),
-                        0 0 80px rgba(255, 0, 119, 0.2);
-            border: 3px solid rgba(255, 255, 255, 0.1);
+            max-width: 800px;
+            animation: fadeIn 1s ease-out;
         }
 
         .welcome-title {
-            font-size: 4rem;
+            font-size: 3.5rem;
             font-weight: 900;
             margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);
-            animation: titleGlow 3s ease-in-out infinite alternate;
-        }
-
-        @keyframes titleGlow {
-            0% { text-shadow: 0 10px 30px rgba(0, 188, 212, 0.3); }
-            100% { text-shadow: 0 10px 50px rgba(255, 0, 119, 0.4); }
+            text-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+            line-height: 1.1;
         }
 
         .welcome-subtitle {
-            font-size: 1.4rem;
-            opacity: 0.9;
-            margin-bottom: 50px;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
             font-weight: 400;
-            max-width: 600px;
+        }
+
+        .client-type-selection {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .client-card {
+            background: var(--color-light-bg);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            width: 280px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .client-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primary);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .client-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+
+        .client-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .client-description {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+        }
+
+        .select-btn {
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .select-btn:hover {
+            background: var(--color-primary);
+            transform: scale(1.05);
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            text-align: center;
+            padding: 150px 0 120px;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(0, 188, 212, 0.1), transparent);
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+            line-height: 1.1;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            font-weight: 400;
+            max-width: 800px;
             margin-left: auto;
             margin-right: auto;
         }
 
-        /* Client Selection - Premium Cards */
-        .client-selection {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-top: 50px;
-            perspective: 1000px;
+        .cta-button {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: var(--color-dark);
+            padding: 15px 40px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            box-shadow: 0 0 30px rgba(255, 0, 119, 0.7);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
         }
 
-        .client-card {
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 0, 119, 0.9);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-section {
+            padding: 100px 0;
+            background: var(--color-light-bg);
+            border-radius: var(--border-radius);
+            margin: 60px 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 40px 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            cursor: pointer;
+            border-radius: var(--border-radius);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        /* --- SERVICE SECTION --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            color: var(--color-primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--color-secondary);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 60px 0 100px;
+        }
+        
+        .service-card {
+            background: var(--color-light-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: var(--transition);
             position: relative;
             overflow: hidden;
-            transform-style: preserve-3d;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: var(--color-primary);
+        }
+        
+        .service-card.priority {
+            border: 2px solid var(--color-secondary);
         }
 
-        .client-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-            transform: scaleX(0);
-            transition: transform 0.6s ease;
+        .service-card.priority:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 20px rgba(255, 0, 119, 0.3);
         }
-
-        .client-card:hover {
-            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
-                        0 0 50px rgba(0, 188, 212, 0.2);
-        }
-
-        .client-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .client-icon {
-            font-size: 4.5rem;
-            margin-bottom: 25px;
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
             color: var(--color-primary);
-            text-shadow: 0 10px 20px rgba(0, 188, 212, 0.3);
-            transition: var(--transition);
         }
-
-        .client-card:hover .client-icon {
-            transform: scale(1.1) rotate(10deg);
-            color: var(--color-secondary);
-        }
-
-        .client-title {
-            font-size: 1.8rem;
+        
+        .service-title {
+            font-size: 1.4rem;
             margin-bottom: 15px;
             font-weight: 700;
             color: var(--color-text);
         }
 
-        .client-description {
+        .service-card p {
+            font-weight: 400;
             color: var(--color-text-light);
-            margin-bottom: 25px;
-            line-height: 1.6;
+            flex-grow: 1;
         }
 
-        .features-list {
-            list-style: none;
-            margin-bottom: 30px;
+        .service-link {
+            margin-top: 20px;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
         }
 
-        .features-list li {
-            padding: 8px 0;
-            color: var(--color-text-light);
+        .service-link:hover {
+            color: var(--color-secondary);
+            gap: 10px;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio-section {
+            padding: 100px 0;
+            background: var(--color-light-bg);
+            border-radius: var(--border-radius);
+            margin: 60px 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
             position: relative;
-            padding-left: 25px;
+            height: 250px;
+            background: var(--color-dark);
         }
 
-        .features-list li::before {
-            content: '✓';
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
             position: absolute;
+            bottom: 0;
             left: 0;
-            color: var(--color-accent);
-            font-weight: bold;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
         }
 
-        .select-btn {
-            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-            color: white;
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-category {
+            font-size: 0.9rem;
+            color: var(--color-primary);
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-section {
+            padding: 100px 0;
+        }
+
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--color-light-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background: linear-gradient(135deg, var(--color-dark) 50%, var(--color-light-bg) 100%);
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            text-align: center;
+            margin: 80px 0;
+            border: 1px solid var(--color-accent);
+            box-shadow: 0 0 30px rgba(255, 193, 7, 0.3);
+        }
+        
+        .contact-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--color-accent);
+            font-weight: 800;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            color: var(--color-text);
+        }
+        
+        .contact-item:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .whatsapp { color: #25d366; border-color: rgba(37, 211, 102, 0.3); }
+        .email { color: #db4437; border-color: rgba(219, 68, 55, 0.3); }
+        .social { color: var(--color-primary); border-color: rgba(0, 188, 212, 0.3); }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--color-primary);
+            color: var(--color-dark);
             border: none;
             padding: 15px 30px;
-            border-radius: 50px;
+            border-radius: var(--border-radius);
             font-weight: 700;
+            font-size: 1rem;
             cursor: pointer;
             transition: var(--transition);
             width: 100%;
-            position: relative;
-            overflow: hidden;
         }
 
-        .select-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .select-btn:hover::before {
-            left: 100%;
-        }
-
-        .select-btn:hover {
+        .submit-btn:hover {
+            background: var(--color-secondary);
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 0, 119, 0.3);
+        }
+        
+        /* --- FOOTER --- */
+        footer {
+            background: var(--color-light-bg);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Floating Elements */
-        .floating-elements {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
         }
 
-        .floating-element {
-            position: absolute;
-            font-size: 2rem;
-            opacity: 0.1;
-            animation: floatRandom 15s infinite linear;
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+            font-weight: 700;
         }
 
-        @keyframes floatRandom {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate(100px, 50px) rotate(90deg);
-            }
-            50% {
-                transform: translate(50px, 100px) rotate(180deg);
-            }
-            75% {
-                transform: translate(-50px, 75px) rotate(270deg);
-            }
-            100% {
-                transform: translate(0, 0) rotate(360deg);
-            }
+        .footer-links {
+            list-style: none;
         }
 
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: var(--color-text);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
         /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
         @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-dark);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
             .welcome-title {
                 font-size: 2.5rem;
             }
-            
-            .client-selection {
-                grid-template-columns: 1fr;
-                gap: 20px;
+            .client-type-selection {
+                flex-direction: column;
+                align-items: center;
             }
-            
-            .client-card {
-                padding: 30px 20px;
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
             }
-            
-            .logo {
-                width: 100px;
-                height: 100px;
-                font-size: 2rem;
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-item {
+                width: 100%;
+                justify-content: center;
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
             .welcome-title {
                 font-size: 2rem;
             }
-            
-            .welcome-subtitle {
-                font-size: 1.1rem;
+            .about-stats {
+                grid-template-columns: 1fr;
             }
-            
-            .client-icon {
-                font-size: 3.5rem;
+            .services-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
     <!-- Animated Background -->
-    <div class="particles-container" id="particles"></div>
-    <div class="glow-effect"></div>
-    <div class="floating-elements" id="floatingElements"></div>
+    <div class="animated-bg">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
 
-    <!-- Welcome Section -->
-    <section class="welcome-section">
-        <div class="welcome-content">
-            <div class="logo-container">
-                <div class="logo">
-                    <i class="fas fa-globe"></i>
-                </div>
-            </div>
-            
-            <h1 class="welcome-title">KARIBU MATO MEDIA TZ</h1>
-            <p class="welcome-subtitle">Tunakuongoza kwenye safari yako ya kidijitali kwa teknolojia ya hali ya juu na mikakati bora</p>
-            
-            <div class="client-selection">
-                <div class="client-card" data-client="artist">
-                    <div class="client-icon">
-                        <i class="fas fa-music"></i>
-                    </div>
-                    <h3 class="client-title">Mimi ni Msanii</h3>
-                    <p class="client-description">Natafuta huduma maalum za kuimarika kwenye tasnia ya muziki na mitandao ya kijamii</p>
-                    
-                    <ul class="features-list">
-                        <li>Usambazaji wa Muziki Duniani Kote</li>
-                        <li>Ukuaji wa Mitandao ya Kijamii</li>
-                        <li>Uthibitishaji wa Alama ya Bluu</li>
-                        <li>Usimamizi wa Brand na Maudhui</li>
-                        <li>Usalama wa Akaunti za Mtandao</li>
-                    </ul>
-                    
-                    <button class="select-btn">CHAGUA HUDUMA ZA WASANII</button>
-                </div>
+    <!-- Welcome Section (Shown First) -->
+    <section id="welcome" class="welcome-section">
+        <div class="container">
+            <div class="welcome-content">
+                <h1 class="welcome-title">KARIBU MATO MEDIA TZ</h1>
+                <p class="welcome-subtitle">Tunatoa suluhisho bora za kiteknolojia kulingana na mahitaji yako maalum</p>
                 
-                <div class="client-card" data-client="business">
-                    <div class="client-icon">
-                        <i class="fas fa-briefcase"></i>
+                <div class="client-type-selection">
+                    <div class="client-card" data-client="artist">
+                        <div class="client-icon"><i class="fas fa-music"></i></div>
+                        <h3 class="client-title">Mimi ni Msanii</h3>
+                        <p class="client-description">Natafuta huduma za usambazaji wa muziki, ukuaji wa mitandao ya kijamii, na uthibitishaji wa alama ya bluu</p>
+                        <button class="select-btn">Chagua Huduma</button>
                     </div>
-                    <h3 class="client-title">Mimi ni Mfanyabiashara</h3>
-                    <p class="client-description">Nahitaji suluhisho za kiteknolojia za kuongeza ufanisi na ukuaji wa biashara yangu</p>
                     
-                    <ul class="features-list">
-                        <li>Ujenzi wa Tovuti na Programu</li>
-                        <li>Uuzaji wa Kidijitali na SEO</li>
-                        <li>Usalama wa Mtandao na Akaunti</li>
-                        <li>Uchambuzi wa Data za Biashara</li>
-                        <li>Mikakati ya Ukuaji wa Brand</li>
-                    </ul>
-                    
-                    <button class="select-btn">CHAGUA HUDUMA ZA BIASHARA</button>
+                    <div class="client-card" data-client="business">
+                        <div class="client-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3 class="client-title">Mimi ni Mfanyabiashara</h3>
+                        <p class="client-description">Nahitaji tovuti, uuzaji wa kidijitali, usalama wa mtandao, na mikakati ya ukuaji wa biashara</p>
+                        <button class="select-btn">Chagua Huduma</button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Main Website Content (Initially Hidden) -->
+    <div id="main-content" class="hidden">
+        <nav>
+            <div class="container">
+                <div class="nav-content">
+                    <a href="#home" class="nav-logo">
+                        <!-- Placeholder for logo - replace with actual logo.png -->
+                        <div class="logo-img" style="background: var(--color-primary); width: 40px; height: 40px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--color-dark);">MM</div>
+                        MATO MEDIA TZ
+                    </a>
+                    <div class="nav-links" id="navLinks">
+                        <a href="#home">NYUMBANI</a>
+                        <a href="#about">KUHUSU SISI</a>
+                        <a href="#services">HUDUMA</a>
+                        <a href="#portfolio">KAZI ZETU</a>
+                        <a href="#testimonials">MAONI</a>
+                        <a href="#contact">MAWASILIANO</a>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <section id="home">
+            <div class="container">
+                <header>
+                    <div class="hero-title">TEKNOLOJIA. UZINDUZI. MAFANIKIO.</div>
+                    <div class="hero-tagline" id="dynamic-tagline">Tunatoa suluhisho bora za kiteknolojia kwa biashara na watu binafsi. Tunajenga mifumo inayokuza biashara yako na kukupa faida ya ushindani.</div>
+                    <a href="#contact" class="cta-button">ANZA PROJEKTI YAKO SASA <i class="fas fa-arrow-right"></i></a>
+                </header>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="about-section">
+                    <div class="about-content">
+                        <div class="about-text">
+                            <h2>Kuhusu MATO MEDIA TZ</h2>
+                            <p>Tunachangia katika kuboresha uwepo wa kidijitali wa biashara na watu binafsi kwa kutoa huduma za kiteknolojia zenye ubora wa hali ya juu.</p>
+                            <p>Kuanzia mwaka 2020, tumekuwa tukisaidia wateja wetu kufikia malengo yao kwa kutumia teknolojia ya kisasa na mikakati inayolenga matokeo.</p>
+                            <p>Timu yetu ya wataalam wenye ujuzi wa kina katika nyanja mbalimbali za teknolojia inajitoa kutoa suluhisho bora zaidi kwa mahitaji yako.</p>
+                            
+                            <div class="about-stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">50+</div>
+                                    <div class="stat-label">Miradi Imekamilika</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">30+</div>
+                                    <div class="stat-label">Wateja Walioridhika</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">4+</div>
+                                    <div class="stat-label">Miaka ya Uzoefu</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-image">
+                            <!-- Placeholder for about image -->
+                            <div style="background: var(--color-primary); height: 400px; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; color: var(--color-dark); font-weight: 700; font-size: 1.2rem;">
+                                Picha ya Timu Yetu
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">HUDUMA ZETU ZA KITAALAMU</h2>
+
+                <div class="services-grid" id="services-container">
+                    <!-- Services will be dynamically loaded based on client type -->
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container">
+                <div class="portfolio-section">
+                    <h2 class="section-title">KAZI ZETU ZILIZOKWISHA</h2>
+                    <div class="portfolio-grid">
+                        <!-- Portfolio items will be dynamically loaded -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <div class="testimonials-section">
+                    <h2 class="section-title">WATEJA WETU WANASEMA NINI</h2>
+                    <div class="testimonials-container">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "MATO MEDIA TZ walinisaidia kuunda tovuti ya biashara yangu ambayo imekuwa ikiniletea wateja wengi. Huduma yao ni ya hali ya juu na walikamilisha mradi haraka."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">JK</div>
+                                <div class="author-info">
+                                    <h4>Juma Kondo</h4>
+                                    <p>Mkurugenzi, Kondo Enterprises</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "Nilikuwa na shida kubwa na akaunti yangu ya Instagram ilipokuwa imefungwa. MATO MEDIA TZ waliirejesha kwa masaa machache tu. Ninawashukuru sana!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">NM</div>
+                                <div class="author-info">
+                                    <h4>Neema Michael</h4>
+                                    <p>Mwanamuziki</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "Kampeni yetu ya kijamii ilikuwa haifanyi vizuri, lakini baada ya kushirikiana na MATO MEDIA TZ, tumeona ongezeko la asilimia 300 katika mwingiliano na wafuasi."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">AS</div>
+                                <div class="author-info">
+                                    <h4>Anna Samuel</h4>
+                                    <p>Mmiliki wa Biashara</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-section">
+                    <div class="contact-title">TUONGEE LEO. TUAANZE KUJENGA MUSTAKABILI WA KIDIJITALI WAKO.</div>
+                    <div class="contact-info">
+                        <a href="https://wa.me/255719558569" target="_blank" class="contact-item whatsapp">
+                            <span><i class="fab fa-whatsapp"></i></span>
+                            <span>WhatsApp & Simu: +255 719 558 569</span>
+                        </a>
+                        <a href="mailto:matomediatz@gmail.com" class="contact-item email">
+                            <span><i class="fas fa-envelope"></i></span>
+                            <span>Barua Pepe: matomediatz@gmail.com</span>
+                        </a>
+                        <a href="https://instagram.com/matomediatz" target="_blank" class="contact-item social">
+                            <span><i class="fab fa-instagram"></i></span>
+                            <span>Mitandao ya Kijamii: @matomediatz</span>
+                        </a>
+                    </div>
+                    
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Jina Kamili</label>
+                            <input type="text" id="name" class="form-control" placeholder="Ingiza jina lako kamili" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Barua Pepe</label>
+                            <input type="email" id="email" class="form-control" placeholder="Ingiza anwani yako ya barua pepe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Hudua Unayohitaji</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Chagua huduma...</option>
+                                <!-- Options will be dynamically populated -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Ujumbe</label>
+                            <textarea id="message" class="form-control" placeholder="Eleza kwa ufupi mahitaji yako..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Tuma Ujumbe <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>MATO MEDIA TZ</h3>
+                        <p>Wapelelezi wa Teknolojia na Wabunifu wa Suluhisho za Kidijitali. Tunajenga mustakabali wa kidijitali pamoja.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Huduma Zetu</h3>
+                        <ul class="footer-links" id="footer-services">
+                            <!-- Services links will be dynamically loaded -->
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Viungo Muhimu</h3>
+                        <ul class="footer-links">
+                            <li><a href="#home">Nyumbani</a></li>
+                            <li><a href="#about">Kuhusu Sisi</a></li>
+                            <li><a href="#portfolio">Kazi Zetu</a></li>
+                            <li><a href="#testimonials">Maoni</a></li>
+                            <li><a href="#contact">Mawasiliano</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Wasiliana Nasi</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> Dar es Salaam, Tanzania</li>
+                            <li><i class="fas fa-phone"></i> +255 719 558 569</li>
+                            <li><i class="fas fa-envelope"></i> matomediatz@gmail.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2024 MATO MEDIA TZ. Haki zote zimehifadhiwa. Mshirika Wako Wa Kuaminika Katika Teknolojia.</p>
+                    <p>Mbinu Inayolenga Suluhisho kwa Changamoto Zote za Kimtandao.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
     <script>
-        // Create floating particles
-        function createParticles() {
-            const container = document.getElementById('particles');
-            const particleCount = 15;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                
-                // Random size and position
-                const size = Math.random() * 200 + 50;
-                const posX = Math.random() * 100;
-                const posY = Math.random() * 100;
-                
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${posX}%`;
-                particle.style.top = `${posY}%`;
-                particle.style.animationDelay = `${Math.random() * 20}s`;
-                
-                container.appendChild(particle);
-            }
-        }
-
-        // Create floating elements
-        function createFloatingElements() {
-            const container = document.getElementById('floatingElements');
-            const elements = ['💻', '🎵', '📱', '🌐', '🚀', '💡', '🎨', '📊'];
-            const elementCount = 8;
-            
-            for (let i = 0; i < elementCount; i++) {
-                const element = document.createElement('div');
-                element.className = 'floating-element';
-                element.textContent = elements[i];
-                
-                // Random position and animation
-                const posX = Math.random() * 90;
-                const posY = Math.random() * 90;
-                const duration = Math.random() * 20 + 10;
-                
-                element.style.left = `${posX}%`;
-                element.style.top = `${posY}%`;
-                element.style.animationDuration = `${duration}s`;
-                element.style.animationDelay = `${Math.random() * 10}s`;
-                
-                container.appendChild(element);
-            }
-        }
-
-        // Client selection functionality
+        // Client Type Selection
         document.querySelectorAll('.select-btn').forEach(button => {
             button.addEventListener('click', function() {
-                const clientCard = this.closest('.client-card');
-                const clientType = clientCard.getAttribute('data-client');
+                const clientType = this.closest('.client-card').getAttribute('data-client');
+                selectClientType(clientType);
+            });
+        });
+
+        function selectClientType(clientType) {
+            // Hide welcome section and show main content
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('main-content').classList.remove('hidden');
+            
+            // Update dynamic content based on client type
+            updateContentForClient(clientType);
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function updateContentForClient(clientType) {
+            const servicesContainer = document.getElementById('services-container');
+            const portfolioGrid = document.querySelector('.portfolio-grid');
+            const serviceSelect = document.getElementById('service');
+            const footerServices = document.getElementById('footer-services');
+            const dynamicTagline = document.getElementById('dynamic-tagline');
+            
+            // Clear existing content
+            servicesContainer.innerHTML = '';
+            portfolioGrid.innerHTML = '';
+            serviceSelect.innerHTML = '<option value="">Chagua huduma...</option>';
+            footerServices.innerHTML = '';
+            
+            // Define services for each client type
+            const services = {
+                artist: [
+                    {
+                        title: "Usambazaji wa Muziki Ulimwenguni Kote",
+                        description: "Kusambaza kazi zako za muziki kwenye platform zote kuu kama Spotify, Apple Music, Boomplay, na nyinginezo pamoja na usimamizi wa haki na mapato.",
+                        icon: "fas fa-music",
+                        priority: true
+                    },
+                    {
+                        title: "Ukuaji wa Mitandao ya Kijamii",
+                        description: "Tunakuongezea wafuasi, likes, maoni, na matangazo kwenye mitandao ya kijamii kwa kutumia mikakati ya ukuaji endelevu na halisi.",
+                        icon: "fas fa-chart-line",
+                        priority: false
+                    },
+                    {
+                        title: "Uthibitishaji wa Alama ya Bluu",
+                        description: "Tunasaidia kupata alama ya bluu (Verified Badge) kwenye mitandao ya kijamii kwa wasanii na watu mashuhuri.",
+                        icon: "fas fa-badge-check",
+                        priority: false
+                    },
+                    {
+                        title: "Usalama wa Akaunti za Mtandao",
+                        description: "Tunalinda na kurejesha akaunti zilizofungiwa au kuibiwa kwa kutumia mbinu za kisasa za usalama wa mtandao.",
+                        icon: "fas fa-shield-alt",
+                        priority: false
+                    },
+                    {
+                        title: "Uundaji wa Maudhui",
+                        description: "Tunakusaidia kuunda maudhui ya kuvutia kwa ajili ya mitandao yako ya kijamii na kampeni za utangazaji.",
+                        icon: "fas fa-photo-video",
+                        priority: false
+                    },
+                    {
+                        title: "Usimamizi wa Brand Yako",
+                        description: "Tunakusaidia kujenga na kudumisha brand yako kwenye mitandao ya kijamii na platform nyingine za kidijitali.",
+                        icon: "fas fa-crown",
+                        priority: false
+                    }
+                ],
+                business: [
+                    {
+                        title: "Ujenzi wa Tovuti & Mifumo ya Dijitali",
+                        description: "Tunajenga tovuti za kisasa, blogu za biashara, na mifumo ya kidijitali iliyoboreshwa kwa SEO, usalama wa hali ya juu na uzoefu bora wa mtumiaji.",
+                        icon: "fas fa-code",
+                        priority: true
+                    },
+                    {
+                        title: "Uuzaji wa Kidijitali & Mkakati wa Ukuaji",
+                        description: "Tunakupa mikakati ya uuzaji wa kidijitali inayolenga kuleta wateja na kuongeza mauzo kwa biashara yako.",
+                        icon: "fas fa-chart-line",
+                        priority: false
+                    },
+                    {
+                        title: "Usalama wa Mtandao & Urejeshaji Akaunti",
+                        description: "Tunalinda na kurejesha akaunti zilizofungiwa au kuibiwa kwa kutumia mbinu za kisasa za usalama wa mtandao na ujasusi wa kidijitali.",
+                        icon: "fas fa-shield-alt",
+                        priority: false
+                    },
+                    {
+                        title: "Uthibitishaji wa Alama ya Bluu na Akaunti Rasmi",
+                        description: "Tunasaidia kupata alama ya bluu (Verified Badge) na kuanzisha akaunti rasmi kwa makampuni na wafanyabiashara.",
+                        icon: "fas fa-badge-check",
+                        priority: false
+                    },
+                    {
+                        title: "Uchambuzi wa Data na Uamuzi wa Biashara",
+                        description: "Tunakusaidia kuchambua data za biashara yako na kukupa maarifa muhimu ya kufanya maamuzi bora ya biashara.",
+                        icon: "fas fa-chart-bar",
+                        priority: false
+                    },
+                    {
+                        title: "Ushauri na Mafunzo ya Teknolojia",
+                        description: "Tunatoa ushauri wa kitaalamu na mafunzo kuhusu jinsi ya kutumia teknolojia za kisasa kukuza biashara na kuzalisha mapato.",
+                        icon: "fas fa-laptop-code",
+                        priority: false
+                    }
+                ]
+            };
+
+            // Define portfolio items for each client type
+            const portfolioItems = {
+                artist: [
+                    { title: "Albamu ya Diamond Platnumz", category: "Usambazaji wa Muziki", image: "1.jpg" },
+                    { title: "Kampeni ya Wasanii Bongo", category: "Ukuaji wa Mitandao", image: "2.jpg" },
+                    { title: "Video ya Muziki - Rayvanny", category: "Uundaji wa Maudhui", image: "3.jpg" }
+                ],
+                business: [
+                    { title: "Tovuti ya Biashara - Kondo Enterprises", category: "Maendeleo ya Tovuti", image: "4.jpg" },
+                    { title: "Kampeni ya Medias - Bima Company", category: "Uuzaji wa Kidijitali", image: "5.jpg" },
+                    { title: "Mfumo wa Biashara - ShopNow", category: "Maendeleo ya Programu", image: "6.jpg" }
+                ]
+            };
+
+            // Update tagline based on client type
+            if (clientType === 'artist') {
+                dynamicTagline.textContent = "Tunasaidia wasanii kufikisha muziki wao kwa watazamaji wengi zaidi na kujenga brand yenye nguvu kwenye mitandao ya kijamii.";
+            } else {
+                dynamicTagline.textContent = "Tunasaidia wafanyabiashara kukuza biashara zao kwa kutumia teknolojia ya kisasa na mikakati ya kidijitali yenye nguvu.";
+            }
+
+            // Populate services
+            services[clientType].forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = `service-card ${service.priority ? 'priority' : ''}`;
+                serviceCard.innerHTML = `
+                    <div class="service-icon"><i class="${service.icon}"></i></div>
+                    <div class="service-title">${service.title}</div>
+                    <p>${service.description}</p>
+                    <a href="#contact" class="service-link">Omba Sasa <i class="fas fa-arrow-right"></i></a>
+                `;
+                servicesContainer.appendChild(serviceCard);
                 
-                // Add selection animation
-                clientCard.style.transform = 'scale(0.95)';
-                clientCard.style.boxShadow = '0 0 50px rgba(0, 188, 212, 0.5)';
+                // Add to service select dropdown
+                const option = document.createElement('option');
+                option.value = service.title.toLowerCase().replace(/\s+/g, '-');
+                option.textContent = service.title;
+                serviceSelect.appendChild(option);
                 
-                setTimeout(() => {
-                    alert(`Umefanikiwa kuchagua huduma za ${clientType === 'artist' ? 'wasanii' : 'wafanyabiashara'}! Tutaendelea na tovuti kuu...`);
-                    // Here you would typically redirect to the main website
-                    // For now, we'll just reload to show the effect
-                    window.location.href = '#';
-                }, 800);
+                // Add to footer services
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="#services">${service.title}</a>`;
+                footerServices.appendChild(li);
+            });
+
+            // Populate portfolio
+            portfolioItems[clientType].forEach(item => {
+                const portfolioItem = document.createElement('div');
+                portfolioItem.className = 'portfolio-item';
+                portfolioItem.innerHTML = `
+                    <div style="background: var(--color-primary); height: 100%; display: flex; align-items: center; justify-content: center; color: var(--color-dark); font-weight: 700;">
+                        ${item.image}
+                    </div>
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-title">${item.title}</div>
+                        <div class="portfolio-category">${item.category}</div>
+                    </div>
+                `;
+                portfolioGrid.appendChild(portfolioItem);
+            });
+
+            // Trigger animations for new content
+            animateContent();
+        }
+
+        function animateContent() {
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 150);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.service-card, .portfolio-item, .testimonial-card').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(element);
+            });
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
             });
         });
 
-        // Add hover effects for cards
-        document.querySelectorAll('.client-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.zIndex = '10';
+        // Form Submission
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Asante kwa ujumbe wako! Tutawasiliana nawe hivi karibuni.');
+                contactForm.reset();
             });
-            
-            card.addEventListener('mouseleave', function() {
-                this.style.zIndex = '1';
-            });
-        });
+        }
 
-        // Initialize animations
-        window.addEventListener('load', function() {
-            createParticles();
-            createFloatingElements();
-            
-            // Add loading animation
-            document.body.style.opacity = '0';
-            document.body.style.transition = 'opacity 1s ease';
-            
-            setTimeout(() => {
-                document.body.style.opacity = '1';
-            }, 100);
-        });
-
-        // Add parallax effect on mouse move
-        document.addEventListener('mousemove', function(e) {
-            const cards = document.querySelectorAll('.client-card');
-            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-            
-            cards.forEach(card => {
-                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-            });
-        });
+        // Initialize with default content (business)
+        updateContentForClient('business');
     </script>
 </body>
 </html>
